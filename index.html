@@ -1,0 +1,2105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vetri Digital College Hero</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        :root {
+            --primary-green: #00c800;
+            --dark-green: #00a000;
+            --hero-bg: #10b981;
+        }
+
+        /* --- Navbar Styles --- */
+        .navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 5%;
+            background: white;
+            border-bottom: 1px solid #eee;
+        }
+
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .menu-icon {
+            cursor: pointer;
+            z-index: 2001; /* Ensure it stays clickable */
+            transition: opacity 0.3s ease; /* Smooth fade effect */
+        }
+
+        .menu-icon span {
+            display: block;
+            width: 25px;
+            height: 3px;
+            background: #333;
+            margin: 4px 0;
+            transition: 0.3s;
+        }
+
+        /* --- MODIFIED: Hide Menu Icon when Active (Sidebar Open) --- */
+        .menu-icon.active {
+            opacity: 0;
+            pointer-events: none; /* Prevents clicking the invisible icon */
+        }
+
+        .logo {
+            height: 80px;
+        }
+
+        .search-container {
+            flex: 0.5;
+            display: flex;
+            align-items: center;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 5px 15px;
+            background: #fff;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .search-container input {
+            border: none;
+            outline: none;
+            width: 100%;
+            padding: 8px;
+            font-size: 14px;
+        }
+
+        .search-btn {
+            background-color: white;
+            border: none;
+            color: white;
+            padding: 8px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            
+        }
+
+        .nav-right {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .btn-login {
+            border: 1px solid var(--primary-green);
+            background: transparent;
+            color: var(--primary-green);
+            padding: 10px 25px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn-signup {
+            background: var(--primary-green);
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn-logout {
+            border: 1px solid #ff4d4d;
+            background: transparent;
+            color: #ff4d4d;
+            padding: 10px 25px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            display: none; 
+        }
+        
+        .user-greeting {
+            font-weight: 600;
+            color: #333;
+            margin-right: 10px;
+            display: none; 
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            background-color: var(--hero-bg);
+            height: 450px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 8%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            color: #1a1a1a; 
+            max-width: 500px;
+            z-index: 2;
+        }
+
+        .hero-content h1 {
+            font-size: 2.2rem;
+            line-height: 1.2;
+            font-weight: 600;
+            margin-bottom: 30px;
+        }
+
+        .hero-content span {
+            color: #fff; 
+        }
+
+        .btn-enroll {
+            background: var(--primary-green);
+            color: white;
+            border: none;
+            padding: 15px 35px;
+            font-size: 1.2rem;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .hero-image {
+            position: relative;
+            height: 90%;
+            width: 40%;
+            display: flex;
+            align-items: baseline;
+            justify-content: center;
+        }
+
+        .circle {
+            position: absolute;
+            border-radius: 50%;
+            border: 40px solid rgba(255, 255, 255, 0.1);
+            z-index: 1;
+        }
+
+        .circle-1 {
+            width: 500px;
+            height: 500px;
+            bottom: -150px;
+            right: -100px;
+        }
+
+        .circle-2 {
+            width: 400px;
+            height: 400px;
+            bottom: -100px;
+            right: -50px;
+        }
+
+        .model-img {
+            height: 110%; 
+            position: relative;
+            z-index: 3;
+        }
+
+        /* --- Features Section --- */
+        .features {
+            padding: 20px 10%;
+            background-color: #f9fdfb; 
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 50px;
+            color: #000;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .feature-card {
+            background: #fff;
+            border: 1.5px solid #00c800;
+            border-radius: 15px;
+            padding: 40px 25px;
+            position: relative;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 200, 0, 0.1);
+        }
+
+        .card-number {
+            position: absolute;
+            top: 20px;
+            left: 25px;
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #bbf7d0; 
+        }
+
+        .icon-circle {
+            width: 80px;
+            height: 80px;
+            border: 1px solid #00c800;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 25px;
+        }
+
+        .icon-circle img {
+            width: 40px;
+            height: 40px;
+        }
+
+        .feature-card h3 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #1a1a1a;
+        }
+
+        .feature-card p {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: #444;
+        }
+
+        .about-section {
+            padding: 80px 10%;
+            background-color: #fdfdfd;
+        }
+
+        .about-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 60px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .about-image-wrapper {
+            flex: 1;
+        }
+
+        .image-frame {
+            background: #fff;
+            padding: 12px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1); 
+            border: 1px solid #f0f0f0;
+            display: inline-block;
+            border-radius: 4px;
+        }
+
+        .image-frame img {
+            max-width: 100%;
+            height: 500px;
+            display: block;
+            width: 450px; 
+        }
+
+        .about-content {
+            flex: 1.2;
+        }
+
+        .sub-heading {
+            font-size: 1.8rem;
+            font-weight: 500;
+            color: #000;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .main-heading {
+            font-size: 2.4rem;
+            line-height: 1.1;
+            color: #000;
+            font-weight: 700;
+            margin-bottom: 25px;
+        }
+
+        .description {
+            font-size: 1rem;
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .btn-browse {
+            background-color: #00c800;
+            color: white;
+            padding: 14px 30px;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: 0.3s ease;
+        }
+
+        .btn-browse:hover {
+            background-color: #00a000;
+            transform: translateY(-2px);
+        }
+
+        /* --- Courses Section --- */
+        .courses-section {
+            padding: 20px 10%;
+            text-align: center;
+            background-color: #fff;
+        }
+
+        .filter-nav {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 50px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 12px 25px;
+            border: 1.5px solid #00c800;
+            background: transparent;
+            color: #00c800;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background-color: #00c800;
+            color: white;
+        }
+
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .course-card {
+            border: 1px solid #00c800;
+            border-radius: 12px;
+            padding: 30px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.3s ease;
+            position: relative;
+            background: white;
+            cursor: pointer;
+        }
+
+        .course-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 25px rgba(0, 200, 0, 0.1);
+        }
+
+        .course-illustration {
+            width: 100%;
+            height: 120px;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .course-illustration img {
+            max-width: 175px;
+            height: auto;
+        }
+
+        .course-card h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #000;
+        }
+
+        .cta-section {
+            padding: 100px 10%;
+            background-color: #fff;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.959);
+            margin: 20px 0;
+        }
+
+        .cta-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 50px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .cta-image-side {
+            flex: 1;
+            position: relative;
+            padding: 20px;
+        }
+
+        .cta-image-mask {
+            width: 100%;
+            max-width: 450px;
+            height: 300px;
+            border-radius: 80px 20px 80px 20px; 
+            overflow: hidden;
+            border: 1px solid #00c800;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .cta-image-mask img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .dots {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+        .red-dot { top: 0; left: 30%; background: #ff4d4d; }
+        .green-dot { bottom: -20px; left: 10%; background: #00c800; }
+        .purple-circle {
+            position: absolute;
+            bottom: 20px;
+            right: 10px;
+            width: 30px;
+            height: 30px;
+            background: #7a00ff;
+            border-radius: 50%;
+            z-index: 2;
+        }
+        .deco-star {
+            position: absolute;
+            top: 50px;
+            left: -10px;
+            width: 25px;
+        }
+
+        .cta-content {
+            flex: 1;
+        }
+
+        .cta-content h2 {
+            font-size: 2.5rem;
+            line-height: 1.2;
+            margin-bottom: 15px;
+            color: #002d2d;
+        }
+
+        .cta-content h2 span {
+            color: #00c800; 
+        }
+
+        .cta-content p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            color: #555;
+        }
+
+        .btn-signup-free {
+            background-color: #00c800;
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s ease;
+        }
+
+        .btn-signup-free:hover {
+            background-color: #009900;
+            transform: scale(1.05);
+        }
+
+        .instructor-grid {
+            display: flex;
+            gap: 20px;
+            overflow-x: hidden; 
+            scroll-behavior: smooth;
+            padding: 10px 0;
+        }
+
+        /* --- Instructors Section --- */
+        .instructors-section {
+            padding: 30px 10%;
+            background-color: #f9fdfb;
+            text-align: center;
+        }
+
+        .instructors-section .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .instructors-section .section-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 50px;
+            color: #000;
+        }
+
+        .instructors-section .section-title span {
+            color: var(--primary-green);
+        }
+
+        .slider-wrapper {
+            position: relative;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .slider-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--primary-green);
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            z-index: 10;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 200, 0, 0.3);
+        }
+
+        .slider-arrow:hover {
+            background: var(--dark-green);
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .prev { left: -70px; }
+        .next { right: -70px; }
+
+        .instructor-card {
+            min-width: calc(25% - 15px);
+            background: #fff;
+            border-radius: 12px;
+            padding: 20px 15px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            text-align: center;
+            flex-shrink: 0;
+            transition: transform 0.3s ease;
+        }
+
+        .instructor-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .instructor-card .img-container {
+            width: 180px;
+            height: 180px;
+            margin: 0 auto 15px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 3px solid var(--primary-green);
+        }
+
+        .instructor-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .instructor-card h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 8px;
+        }
+
+        .instructor-card p {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .slider-dots {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 30px;
+        }
+
+        .slider-dots .dot {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #ddd;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .slider-dots .dot.active {
+            background: var(--primary-green);
+            transform: scale(1.2);
+        }
+
+        /* --- Benefits & Certificate Section --- */
+        .benefits-section {
+            padding: 80px 10%;
+            text-align: center;
+            background-color: #fff;
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: #000;
+        }
+
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: #555;
+            margin-bottom: 40px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .benefits-grid-box {
+            border: 1.5px solid #00c800;
+            border-radius: 12px;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr); 
+            gap: 20px;
+            padding: 40px;
+            max-width: 800px;
+            margin: 0 auto 80px auto;
+        }
+
+        .benefit-item {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 15px;
+            font-size: 1.2rem;
+            font-weight: 500;
+            color: #000;
+        }
+
+        .check-icon {
+            background-color: #00c800;
+            color: white;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            flex-shrink: 0;
+        }
+
+        .certificate-group {
+            margin-top: 40px;
+        }
+
+        .testimonials-section {
+            text-align: center;
+        }
+
+        .testimonial-header h2 {
+            font-size: 2rem;
+            position: relative;
+            display: inline-block;
+            padding: 0 40px;
+        }
+
+        .testimonial-header h2::before, 
+        .testimonial-header h2::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            width: 60px;
+            height: 3px;
+            background-color: #00c800;
+        }
+        .testimonial-header h2::before { left: -70px; }
+        .testimonial-header h2::after { right: -70px; }
+
+        .testimonial-header h3 {
+            margin-top: 10px;
+            font-weight: 400;
+            font-size: 1.5rem;
+        }
+
+        .testimonial-container {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-top: 50px;
+            background-color: #c4f1c4; 
+            padding: 80px 5%;
+        }
+
+        .testimonial-grid {
+            display: flex;
+            gap: 20px;
+            width: 100%;
+        }
+
+        .testimonial-card {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            text-align: left;
+            flex: 1;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+        }
+
+        .card-top {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .user-img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .user-info h4 { margin: 0; font-size: 1.2rem; }
+        .user-info p { margin: 0; color: #666; font-size: 0.9rem; }
+
+        .quote-icon {
+            position: absolute;
+            right: 0;
+            top: 0;
+            font-size: 3rem;
+            color: #00c800;
+            font-family: serif;
+            font-weight: bold;
+        }
+
+        .feedback {
+            line-height: 1.6;
+            color: #444;
+        }
+
+        /* --- FAQ Section Styling --- */
+        .faq-section {
+            padding: 40px 10%;
+            background-color: #fdfdfd;
+        }
+
+        .faq-title {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 40px;
+            font-weight: 700;
+        }
+
+        .faq-accordion {
+            margin: 0 auto;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08); 
+            overflow: hidden;
+            border: 1px solid #eee;
+        }
+
+        .faq-item {
+            border-bottom: 1px solid #eee;
+        }
+
+        .faq-item:last-child {
+            border-bottom: none;
+        }
+
+        .faq-question {
+            padding: 22px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: 500;
+            transition: background 0.3s ease;
+        }
+
+        .faq-question:hover {
+            background-color: #f9f9f9;
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, padding 0.4s ease;
+            background-color: #fff;
+            padding: 0 30px;
+        }
+
+        .faq-answer p {
+            padding-bottom: 20px;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .arrow-icon {
+            width: 10px;
+            height: 10px;
+            border-right: 2px solid #333;
+            border-bottom: 2px solid #333;
+            transform: rotate(45deg);
+            transition: transform 0.3s ease;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 200px; 
+            padding: 10px 30px 20px;
+        }
+
+        .faq-item.active .arrow-icon {
+            transform: rotate(-135deg);
+            margin-top: 5px;
+        }
+
+        /* --- Footer Styling --- */
+        .main-footer {
+            background-color: #c4f1c4; 
+            padding-top: 60px;
+            color: #000;
+        }
+
+        .footer-top {
+            display: flex;
+            justify-content: space-between;
+            padding: 0 8% 40px;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .footer-column {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .brand-col {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .footer-logo {
+            height: 100px;
+            width: auto;
+            border-radius: 50%;
+        }
+
+        .footer-brand-name {
+            font-size: 1.5rem;
+            line-height: 1.2;
+            font-weight: 600;
+        }
+
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 25px;
+            font-weight: 600;
+        }
+
+        .footer-column ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-column ul li a {
+            text-decoration: none;
+            color: #000;
+            font-size: 1.1rem;
+            transition: color 0.3s;
+        }
+
+        .footer-column ul li a:hover {
+            color: #00c800; 
+        }
+
+        .contact-info p {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 1.1rem;
+            line-height: 1.4;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding: 20px 0;
+            border-top: 1px solid rgba(0, 0, 0, 0.1);
+            font-size: 0.95rem;
+        }
+
+        /* --- AUTH MODAL STYLES --- */
+        .auth-modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .auth-modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .auth-modal {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            width: 400px;
+            max-width: 90%;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            position: relative;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 24px;
+            cursor: pointer;
+            color: #666;
+        }
+
+        .auth-title {
+            text-align: center;
+            color: var(--primary-green);
+            margin-bottom: 30px;
+            font-size: 1.8rem;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus {
+            border-color: var(--primary-green);
+        }
+
+        .auth-submit-btn {
+            width: 100%;
+            padding: 12px;
+            background: var(--primary-green);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .auth-submit-btn:hover {
+            background: var(--dark-green);
+        }
+
+        .toggle-auth {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .toggle-auth span {
+            color: var(--primary-green);
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .auth-error {
+            color: red;
+            text-align: center;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+            display: none;
+        }
+
+        /* Responsive Adjustments */
+        @media (max-width: 992px) {
+            .footer-top {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .footer-column {
+                width: 100%;
+            }
+        }
+        
+        @media (max-width: 600px) {
+            .benefits-grid-box {
+                grid-template-columns: 1fr;
+                padding: 20px;
+            }
+            .section-title {
+                font-size: 1.8rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .instructors-section {
+                padding: 50px 5%;
+            }
+            .slider-arrow {
+                width: 40px;
+                height: 40px;
+                font-size: 1.2rem;
+            }
+            .prev { left: -20px; }
+            .next { right: -20px; }
+            .instructor-card {
+                min-width: calc(50% - 10px);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .instructor-card {
+                min-width: 80%;
+            }
+        }
+
+        @media (max-width: 850px) {
+            .cta-container {
+                flex-direction: column;
+                text-align: center;
+            }
+            .cta-image-mask {
+                margin: 0 auto;
+            }
+        }
+
+        @media (max-width: 968px) {
+            .about-container {
+                flex-direction: column;
+                text-align: center;
+            }
+            .image-frame img {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .features {
+                padding: 50px 5%;
+            }
+            .section-title {
+                font-size: 1.8rem;
+            }
+        }
+
+        /* ========================================= */
+        /* --- NEW SIDEBAR CSS (Updated to match image) --- */
+        /* ========================================= */
+        
+        .sidebar {
+            height: 100%;
+            width: 300px; /* Slightly wider to fit header text */
+            position: fixed;
+            z-index: 2000;
+            top: 0;
+            left: -300px; /* Hidden off-screen */
+            background-color: #ffffff; /* White background as per image */
+            overflow-x: hidden;
+            transition: 0.4s ease;
+            box-shadow: 4px 0 15px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar.active {
+            left: 0;
+        }
+
+        /* Sidebar Header Styling */
+        .sidebar-header {
+            display: flex;
+            align-items: center;
+            padding: 30px 25px;
+            margin-bottom: 20px;
+        }
+
+        .sidebar-logo {
+            width: 40px;
+            height: 40px;
+            background-color: #1a1a1a; /* Black circle logo */
+            border-radius: 50%;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+
+        .sidebar-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            line-height: 1.2;
+            color: #000;
+        }
+
+        /* Menu Items */
+        .sidebar-menu-item {
+            display: flex;
+            align-items: center;
+            padding: 15px 25px;
+            text-decoration: none;
+            color: #000;
+            border-bottom: 1px solid #f0f0f0; /* Thin separator line */
+            transition: background 0.2s;
+        }
+
+        .sidebar-menu-item:hover {
+            background-color: #f9f9f9;
+        }
+
+        .menu-icon-wrapper {
+            width: 45px;
+            height: 45px;
+            border: 1.5px solid #00c800; /* Green circle border */
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+
+        .menu-icon-wrapper img {
+            width: 22px;
+            height: 22px;
+        }
+
+        .menu-text {
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 30px;
+            color: #888;
+            cursor: pointer;
+            background: none;
+            border: none;
+            z-index: 2002;
+        }
+
+        .sidebar-overlay {
+            position: fixed;
+            display: none;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0,0,0,0.5);
+            z-index: 1999;
+            cursor: pointer;
+        }
+
+        .sidebar-overlay.active {
+            display: block;
+        }
+        
+    </style>
+</head>
+<body>
+
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+    
+    <div id="mySidebar" class="sidebar">
+        <button class="close-btn" onclick="toggleSidebar()">×</button>
+        
+        <div class="sidebar-header">
+            <div class="sidebar-logo"></div>
+            <div class="sidebar-title">Vetri Digital<br>College</div>
+        </div>
+
+        <a href="#" class="sidebar-menu-item">
+            <div class="menu-icon-wrapper">
+                <img src="https://img.icons8.com/ios/50/00c800/user--v1.png" alt="Profile Icon">
+            </div>
+            <span class="menu-text">Profile</span>
+        </a>
+
+        <a href="#" class="sidebar-menu-item">
+            <div class="menu-icon-wrapper">
+                <img src="https://img.icons8.com/ios/50/00c800/shopping-bag--v1.png" alt="Purchase Icon">
+            </div>
+            <span class="menu-text">My Purchase</span>
+        </a>
+
+        <a href="#" class="sidebar-menu-item">
+            <div class="menu-icon-wrapper">
+                <img src="https://img.icons8.com/ios/50/00c800/settings--v1.png" alt="Settings Icon">
+            </div>
+            <span class="menu-text">Settings</span>
+        </a>
+    </div>
+    <header class="navbar">
+        <div class="nav-left">
+            <div class="menu-icon" onclick="toggleSidebar()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <img src="Images/logo.webp" alt="Logo" class="logo">
+        </div>
+
+        <div class="search-container">
+            <input type="text" placeholder="UI/UX Design">
+            <button class="search-btn">🔍</button>
+        </div>
+
+        <div class="nav-right">
+            <span class="user-greeting" id="userGreeting"></span>
+            <button class="btn-login" id="navLoginBtn">Login</button>
+            <button class="btn-signup" id="navSignupBtn">SignUp</button>
+            <button class="btn-logout" id="navLogoutBtn">Logout</button>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Your Journey to Knowledge <br> Starts Here - <span>Explore, <br> Enroll, Excel!</span></h1>
+            <button class="btn-enroll">Enroll Now</button>
+        </div>
+        
+        <div class="hero-image">
+            <div class="circle circle-1"></div>
+            <div class="circle circle-2"></div>
+            <img src="Images/29feb7e267c0a77f71ae499505829d775ac1cad8.png" alt="Student pointing" class="model-img">
+        </div>
+    </section>
+
+    <section class="features">
+    <h2 class="section-title">Explore Yourself All Over The World</h2>
+    
+    <div class="features-grid">
+        <div class="feature-card">
+            <span class="card-number">01</span>
+            <div class="icon-circle">
+                <img src="https://img.icons8.com/ios-filled/50/00c800/laptop-coding.png" alt="course icon">
+            </div>
+            <h3>80+ Online Courses</h3>
+            <p>Unlock your future with 80+ online courses tailored for digital education. Learn, grow, and excel from anywhere!</p>
+        </div>
+
+        <div class="feature-card">
+            <span class="card-number">02</span>
+            <div class="icon-circle">
+                <img src="https://img.icons8.com/ios-filled/50/00c800/teacher.png" alt="instructor icon">
+            </div>
+            <h3>Top Instructors</h3>
+            <p>Learn from the best! Our digital education courses are led by top instructors to ensure your success.</p>
+        </div>
+
+        <div class="feature-card">
+            <span class="card-number">03</span>
+            <div class="icon-circle">
+                <img src="https://img.icons8.com/ios-filled/50/00c800/certificate.png" alt="certificate icon">
+            </div>
+            <h3>Online Certificates</h3>
+            <p>Earn industry-recognized digital education certificates that showcase your skills and boost your career prospects.</p>
+        </div>
+
+        <div class="feature-card">
+            <span class="card-number">04</span>
+            <div class="icon-circle">
+                <img src="https://img.icons8.com/?size=100&id=FyWiJ1yOyBpV&format=png&color=40C057" alt="members icon">
+            </div>
+            <h3>50+ Members</h3>
+            <p>Join our thriving community of 50+ members and elevate your skills with our digital education platform.</p>
+        </div>
+    </div>
+</section>
+
+<section class="about-section">
+    <div class="about-container">
+        <div class="about-image-wrapper">
+            <div class="image-frame">
+                <img src="Images/2f28e2d8af1263e0584d0f6d2422691f365bab2e.jpg" alt="Instructor giving thumbs up">
+            </div>
+        </div>
+
+        <div class="about-content">
+            <h4 class="sub-heading">About Our Platform</h4>
+            <h2 class="main-heading">We are innovative educational institution to the creation of the student</h2>
+            <p class="description">
+                Our team consists of certified IT professionals with expertise in network security, 
+                cloud computing, software development, and technical support. With decades of 
+                combined experience, we provide strategic IT guidance and technical support 
+                tailored to your business needs.
+            </p>
+            <button class="btn-browse">Browse All Courses</button>
+        </div>
+    </div>
+</section>
+
+<section class="courses-section">
+        <h2 class="section-title">Browse Our Courses</h2>
+        
+        <div class="filter-nav">
+            <button class="filter-btn active" data-filter="all">All Courses</button>
+            <button class="filter-btn" data-filter="design">Design</button>
+            <button class="filter-btn" data-filter="development">Development</button>
+            <button class="filter-btn" data-filter="framework">Frame Work</button>
+            <button class="filter-btn" data-filter="business">Business</button>
+        </div>
+
+        <div class="courses-grid">
+            <div class="course-card" data-category="development" onclick="window.open('python.html')">
+                <div class="course-illustration">
+                    <img src="Images/python.jpeg" alt="Python Fullstack">
+                </div>
+                <h3>Python Fullstack</h3>
+            </div>
+
+            <div class="course-card" data-category="development">
+                <div class="course-illustration">
+                    <img src="Images/java.jpeg" alt="Java Fullstack">
+                </div>
+                <h3>Java Fullstack</h3>
+            </div>
+
+            <div class="course-card" data-category="design">
+                <div class="course-illustration">
+                    <img src="Images/ui ux.png" alt="UI UX Designing">
+                </div>
+                <h3>UI UX Designing</h3>
+            </div>
+
+            <div class="course-card" data-category="business">
+                <div class="course-illustration">
+                    <img src="Images/DA.jpeg" alt="Data Analytics">
+                </div>
+                <h3>Data Analytics</h3>
+            </div>
+
+            <div class="course-card" data-category="business">
+                <div class="course-illustration">
+                    <img src="Images/ds.jpeg" alt="Data Science">
+                </div>
+                <h3>Data Science</h3>
+            </div>
+
+            <div class="course-card" data-category="framework">
+                <div class="course-illustration">
+                    <img src="Images/mern.jpeg" alt="MERN Stack Developer">
+                </div>
+                <h3>MERN Stack Developer</h3>
+            </div>
+
+            <div class="course-card" data-category="framework">
+                <div class="course-illustration">
+                    <img src="Images/mobile.jpeg" alt="Mobile App Development">
+                </div>
+                <h3>Mobile App Development</h3>
+            </div>
+
+            <div class="course-card" data-category="development">
+                <div class="course-illustration">
+                    <img src="Images/st.jpeg" alt="Software Testing">
+                </div>
+                <h3>Software Testing</h3>
+            </div>
+
+            <div class="course-card" data-category="development">
+                <div class="course-illustration">
+                    <img src="Images/front.jpeg" alt="Front-End Developer">
+                </div>
+                <h3>Front-End Developer</h3>
+            </div>
+
+            <div class="course-card" data-category="development">
+                <div class="course-illustration">
+                    <img src="Images/pb.jpeg" alt="Python Backend">
+                </div>
+                <h3>Python Backend</h3>
+            </div>
+
+            <div class="course-card" data-category="development">
+                <div class="course-illustration">
+                    <img src="Images/jb.jpeg" alt="Java Backend">
+                </div>
+                <h3>Java Backend</h3>
+            </div>
+
+            <div class="course-card" data-category="framework">
+                <div class="course-illustration">
+                    <img src="Images/node.jpeg" alt="Node JS">
+                </div>
+                <h3>Node JS</h3>
+            </div>
+
+            <div class="course-card" data-category="framework">
+                <div class="course-illustration">
+                    <img src="Images/aws.png" alt="AWS">
+                </div>
+                <h3>AWS</h3>
+            </div>
+
+            <div class="course-card" data-category="business">
+                <div class="course-illustration">
+                    <img src="Images/ba.jpeg" alt="Business Analytics">
+                </div>
+                <h3>Business Analytics</h3>
+            </div>
+
+            <div class="course-card" data-category="business">
+                <div class="course-illustration">
+                    <img src="Images/dm.jpeg" alt="Digital Marketing">
+                </div>
+                <h3>Digital Marketing</h3>
+            </div>
+        </div>
+    </section>
+
+<section class="cta-section">
+    <div class="cta-container">
+        <div class="cta-image-side">
+            <div class="dots red-dot"></div>
+            <div class="dots green-dot"></div>
+            <div class="purple-circle"></div>
+            <img src="https://img.icons8.com/color/48/star--v1.png" class="deco-star" alt="star">
+            
+            <div class="cta-image-mask">
+                <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800" alt="Students working">
+            </div>
+        </div>
+
+        <div class="cta-content">
+            <h2>Join <span>World's largest</span> learning platform today</h2>
+            <p>Start learning by registering for free</p>
+            <button class="btn-signup-free" onclick="openModal('signup')">Sign up for Free</button>
+        </div>
+    </div>
+</section>
+
+
+<section class="instructors-section">
+    <div class="container">
+        <h2 class="section-title">Our Best <span>Instructors</span></h2>
+        
+        <div class="slider-wrapper">
+            <button class="slider-arrow prev" id="prevBtn">❮</button>
+            <div class="instructor-grid" id="instructorGrid"></div>
+            <button class="slider-arrow next" id="nextBtn">❯</button>
+        </div>
+
+        <div class="slider-dots" id="dotContainer"></div>
+    </div>
+</section>
+
+<section class="benefits-section">
+    <div class="benefits-container">
+        <div class="benefit-group">
+            <h2 class="section-title">Why Choose Us?</h2>
+            <p class="section-subtitle">Get instant Mentorship and a supportive learning community.</p>
+            
+            <div class="benefits-grid-box">
+                <div class="benefit-item">
+                    <span class="check-icon">✔</span>
+                    <p>Flexible Learning Options</p>
+                </div>
+                <div class="benefit-item">
+                    <span class="check-icon">✔</span>
+                    <p>Premium Quality Courses</p>
+                </div>
+                <div class="benefit-item">
+                    <span class="check-icon">✔</span>
+                    <p>Career-Focused Programs</p>
+                </div>
+                <div class="benefit-item">
+                    <span class="check-icon">✔</span>
+                    <p>Personalized Mentorship</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="certificate-group">
+            <h2 class="section-title">VTS Certificate</h2>
+            <p class="section-subtitle">Complete the course with projects, and request your course completion certificate</p>
+        </div>
+
+        <div class="certificate-group">
+            <img src="Images/b19a73ee0c485af1fa92a0982355613bfa530122.jpg" alt="VTS Certificate" style="max-width: 70%; height: 98vh; box-shadow: 0 10px 30px rgba(0,0,0,0.1); border-radius: 8px;">
+    </div>
+</section>
+
+
+<section class="testimonials-section">
+    <div class="testimonial-header">
+        <h2 class="title-with-lines">Testimonials</h2>
+        <h3>what our students are saying</h3>
+    </div>
+
+    <div class="testimonial-container">
+       
+        
+        <div class="testimonial-grid">
+            <div class="testimonial-card">
+                <div class="card-top">
+                    <img src="https://i.pravatar.cc/150?u=1" alt="Abinaya" class="user-img">
+                    <div class="user-info">
+                        <h4>Abinaya</h4>
+                        <p>UI-UX Designer</p>
+                    </div>
+                    <span class="quote-icon">"</span>
+                </div>
+                <p class="feedback">Ut pharetra ipsum nec leo blandit, sit amet tincidunt eros pharetra. Nam sed imperdiet turpis. In hac habitasse platea dictumst. Praesent nulla massa, hendrerit vestibulum gravida in, feugiat auctor felis.</p>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="card-top">
+                    <img src="https://i.pravatar.cc/150?u=2" alt="Sumaya" class="user-img">
+                    <div class="user-info">
+                        <h4>Sumaya</h4>
+                        <p>UI-UX Designer</p>
+                    </div>
+                    <span class="quote-icon">"</span>
+                </div>
+                <p class="feedback">Ut pharetra ipsum nec leo blandit, sit amet tincidunt eros pharetra. Nam sed imperdiet turpis. In hac habitasse platea dictumst. Praesent nulla massa, hendrerit vestibulum gravida in, feugiat auctor felis.</p>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="card-top">
+                    <img src="https://i.pravatar.cc/150?u=3" alt="Mari" class="user-img">
+                    <div class="user-info">
+                        <h4>Mari</h4>
+                        <p>UI-UX Designer</p>
+                    </div>
+                    <span class="quote-icon">"</span>
+                </div>
+                <p class="feedback">Ut pharetra ipsum nec leo blandit, sit amet tincidunt eros pharetra. Nam sed imperdiet turpis. In hac habitasse platea dictumst. Praesent nulla massa, hendrerit vestibulum gravida in, feugiat auctor felis.</p>
+            </div>
+        </div>
+
+        
+    </div>
+</section>
+
+<section class="faq-section">
+    <div class="container">
+        <h2 class="faq-title">Frequently asked questions</h2>
+        
+        <div class="faq-accordion">
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>What courses does Vetri Digital College offer?</span>
+                    <i class="arrow-icon"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>Vetri Digital College offers a wide range of industry-leading courses including Python Fullstack, Java Fullstack, UI/UX Design, Data Analytics, and specialized Framework development programs.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>Is there an eligibility requirement to enroll in a course?</span>
+                    <i class="arrow-icon"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>Most of our foundation courses are open to anyone with a passion for learning. Specialized advanced tracks may recommend basic computer literacy or prior experience in the specific field.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>Are your courses suitable for beginners?</span>
+                    <i class="arrow-icon"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>Absolutely! We design our curriculum to take students from absolute basics to professional competency through hands-on projects and expert mentorship.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>What is the fee structure for the courses?</span>
+                    <i class="arrow-icon"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>Fees vary by course duration and depth. We offer flexible payment plans and occasional scholarships to ensure quality education is accessible to all students.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>Will I receive a certificate after completing the course?</span>
+                    <i class="arrow-icon"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>Yes, upon successful completion of your course and final projects, you will receive a VTS Certificate recognized by our industry partners.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer class="main-footer">
+    <div class="footer-top">
+        <div class="footer-column brand-col">
+            <img src="Images/logo.webp" alt="Vetri Digital College Logo" class="footer-logo">
+            <h2 class="footer-brand-name">Vetri Digital <br> College</h2>
+        </div>
+
+        <div class="footer-column">
+            <h3>Other Links</h3>
+            <ul>
+                <li><a href="#">About us</a></li>
+                <li><a href="#">Contact us</a></li>
+                <li><a href="#">Privacy policy</a></li>
+                <li><a href="#">Terms of use</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-column">
+            <h3>Company</h3>
+            <ul>
+                <li><a href="#">Our team</a></li>
+                <li><a href="#">Testimonials</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-column address-col">
+            <h3>Address</h3>
+            <div class="contact-info">
+                <p><span>📧</span> Vetridigitalcollege.com</p>
+                <p><span>📞</span> 8438164827 / 8438781327</p>
+                <p><span>📍</span> VTS & VIS, April's Complex, <br> Shanthi Complex, Surandai.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <p>Copyright © 2025 Vetri digital college | All Rights Reserved</p>
+    </div>
+</footer>
+
+<div class="auth-modal-overlay" id="authModal">
+    <div class="auth-modal">
+        <span class="close-modal" onclick="closeModal()">×</span>
+        
+        <div id="loginForm">
+            <h2 class="auth-title">Welcome Back</h2>
+            <div class="auth-error" id="loginError">Invalid email or password</div>
+            <form onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <input type="email" id="loginEmail" placeholder="Email Address" required>
+                </div>
+                <div class="form-group">
+                    <input type="password" id="loginPassword" placeholder="Password" required>
+                </div>
+                <button type="submit" class="auth-submit-btn">Login</button>
+            </form>
+            <div class="toggle-auth">
+                Don't have an account? <span onclick="switchForm('signup')">Sign Up</span>
+            </div>
+        </div>
+
+        <div id="signupForm" style="display: none;">
+            <h2 class="auth-title">Create Account</h2>
+            <div class="auth-error" id="signupError">Email already exists</div>
+            <form onsubmit="handleRegister(event)">
+                <div class="form-group">
+                    <input type="text" id="signupName" placeholder="Full Name" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" id="signupEmail" placeholder="Email Address" required>
+                </div>
+                <div class="form-group">
+                    <input type="password" id="signupPassword" placeholder="Create Password" required>
+                </div>
+                <button type="submit" class="auth-submit-btn">Sign Up</button>
+            </form>
+            <div class="toggle-auth">
+                Already have an account? <span onclick="switchForm('login')">Login</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // =========================================
+    // --- SIDEBAR TOGGLE LOGIC ---
+    // =========================================
+    function toggleSidebar() {
+        const sidebar = document.getElementById("mySidebar");
+        const overlay = document.getElementById("sidebarOverlay");
+        const menuIcon = document.querySelector(".menu-icon");
+
+        sidebar.classList.toggle("active");
+        overlay.classList.toggle("active");
+        menuIcon.classList.toggle("active");
+    }
+
+    document.addEventListener("DOMContentLoaded", function() {
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = "1";
+                    entry.target.style.transform = "translateY(0)";
+                }
+            });
+        }, observerOptions);
+
+        const targets = document.querySelectorAll('.feature-card, .about-image-wrapper, .about-content');
+        
+        targets.forEach(el => {
+            el.style.opacity = "0";
+            el.style.transform = "translateY(30px)";
+            el.style.transition = "all 0.8s ease-out";
+            observer.observe(el);
+        });
+    });
+
+    document.addEventListener("DOMContentLoaded", function() {
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const courseCards = document.querySelectorAll('.course-card');
+
+        filterButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                button.classList.add('active');
+                
+                const filterValue = button.getAttribute('data-filter');
+                
+                courseCards.forEach(card => {
+                    if (filterValue === 'all' || card.getAttribute('data-category') === filterValue) {
+                        card.style.display = 'flex';
+                        card.style.opacity = '1';
+                        card.style.transform = 'translateY(0)';
+                    } else {
+                        card.style.opacity = '0';
+                        card.style.transform = 'translateY(20px)';
+                        setTimeout(() => {
+                            card.style.display = 'none';
+                        }, 300);
+                    }
+                });
+            });
+        });
+    });
+
+    const ctaBtn = document.querySelector('.btn-signup-free');
+
+    ctaBtn.addEventListener('mouseover', () => {
+        document.querySelector('.purple-circle').style.transform = 'scale(1.2) translate(-5px, -5px)';
+    });
+
+    ctaBtn.addEventListener('mouseout', () => {
+        document.querySelector('.purple-circle').style.transform = 'scale(1) translate(0, 0)';
+    });
+
+    const instructorGrid = document.getElementById('instructorGrid');
+    const dotContainer = document.getElementById('dotContainer');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+
+    const instructors = [
+        { id: 1, name: "John", role: "Python Fullstack Expert", image: "Images/0b5ea0d3f87b429e4b28b0f3db7dc82aaf1da4cd.jpg" },
+        { id: 2, name: "Mike", role: "Java Fullstack Architect", image: "Images/2f28e2d8af1263e0584d0f6d2422691f365bab2e.jpg" },
+        { id: 3, name: "Smith", role: "UI/UX Design Specialist", image: "Images/3bc0fb217a52171c19641bef1e2744c34d827daf.png" },
+        { id: 4, name: "Jane", role: "Data Analytics Lead", image: "Images/5cc4d07cc5c13be7be75cd3c5aaf9025ed180bf4.jpg" },
+        { id: 5, name: "Pollard", role: "Data Science Professor", image: "Images/5dbf8310812464c7b491f9db41dac63e9be8a687.png" },
+        { id: 6, name: "Perry", role: "MERN Stack Developer", image: "Images/06f94aa9dc854a370f71bf1ebb26ed778dcf8302.jpg" },
+        { id: 7, name: "Drake", role: "Mobile App Developer", image: "Images/8e1ba011766e5cd5417a0ee265f714f7971fd1ec.jpg" },
+        { id: 8, name: "Bravo", role: "Software Testing Expert", image: "Images/11b510312cc4163e7ee8c0d811a9f4accb2143c1.jpg" },
+        { id: 9, name: "Jack", role: "Front-End Developer", image: "Images/28e58c88e0aa7af4f5468d97c941d1dc55e6588b.jpg" },
+        { id: 10, name: "Gwen", role: "Python Backend Specialist", image: "Images/a11b5a81a0d2c0113c10cb463af19570e4a1161f.jpg" },
+        { id: 11, name: "Kane", role: "Java Backend Architect", image: "Images/b93adb10577120084949b14f6e531ff91b9681ae.jpg" },
+        { id: 12, name: "Elise", role: "Node.js Developer", image: "Images/c3e135e21ebfc7ea1bf7d61da1653bdcd66a83f7.jpg" },
+        { id: 13, name: "Owen", role: "AWS Cloud Expert", image: "Images/cd8ede97d41fc3408152513c2e840a3dafae6411.jpg" },
+        { id: 14, name: "Lara", role: "Business Analytics Lead", image: "Images/lara.jpeg" },
+        { id: 15, name: "Nina", role: "Digital Marketing", image: "Images/nina.jpeg" },
+        { id: 16, name: "Ryan", role: "Fullstack Developer", image: "Images/ryan.jpeg" }
+    ];
+
+    function initSlider() {
+        instructorGrid.innerHTML = instructors.map(person => `
+            <div class="instructor-card">
+                <div class="img-container">
+                    <img src="${person.image}" alt="${person.name}">
+                </div>
+                <h3>${person.name}</h3>
+                <p>${person.role}</p>
+            </div>
+        `).join('');
+
+        dotContainer.innerHTML = ''; 
+        for (let i = 0; i < 4; i++) {
+            const dot = document.createElement('span');
+            dot.classList.add('dot');
+            if (i === 0) dot.classList.add('active');
+            
+            dot.addEventListener('click', () => {
+                updateSlider(i);
+            });
+            dotContainer.appendChild(dot);
+        }
+    }
+
+    let currentIndex = 0;
+
+    function updateSlider(index) {
+        const dots = document.querySelectorAll('.slider-dots .dot');
+        const containerWidth = instructorGrid.offsetWidth;
+        
+        instructorGrid.scrollTo({
+            left: containerWidth * index,
+            behavior: 'smooth'
+        });
+
+        dots.forEach((d, i) => {
+            if (i === index) {
+                d.classList.add('active');
+            } else {
+                d.classList.remove('active');
+            }
+        });
+        
+        currentIndex = index;
+    }
+
+    nextBtn.addEventListener('click', () => {
+        currentIndex = (currentIndex + 1) % 4; 
+        updateSlider(currentIndex);
+    });
+
+    prevBtn.addEventListener('click', () => {
+        currentIndex = (currentIndex - 1 + 4) % 4; 
+        updateSlider(currentIndex);
+    });
+
+    initSlider();
+
+    document.addEventListener('DOMContentLoaded', () => {
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const icons = entry.target.querySelectorAll('.check-icon');
+                    icons.forEach((icon, index) => {
+                        setTimeout(() => {
+                            icon.style.transform = 'scale(1.2)';
+                            setTimeout(() => icon.style.transform = 'scale(1)', 200);
+                        }, index * 150);
+                    });
+                }
+            });
+        }, { threshold: 0.5 });
+
+        observer.observe(document.querySelector('.benefits-grid-box'));
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+        const testimonialCards = document.querySelectorAll('.testimonial-card');
+        
+        testimonialCards.forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'translateY(-10px)';
+                card.style.transition = '0.3s ease';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateY(0)';
+            });
+        });
+
+        document.querySelector('.next').addEventListener('click', () => {
+            console.log("Load next testimonials set");
+        });
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+        const faqItems = document.querySelectorAll('.faq-item');
+
+        faqItems.forEach(item => {
+            const question = item.querySelector('.faq-question');
+            
+            question.addEventListener('click', () => {
+                const isOpen = item.classList.contains('active');
+                faqItems.forEach(i => i.classList.remove('active'));
+                if (!isOpen) {
+                    item.classList.add('active');
+                }
+            });
+        });
+    });
+
+    // --- AUTHENTICATION & MODAL LOGIC ---
+
+    const modal = document.getElementById('authModal');
+    const loginForm = document.getElementById('loginForm');
+    const signupForm = document.getElementById('signupForm');
+    const navLoginBtn = document.getElementById('navLoginBtn');
+    const navSignupBtn = document.getElementById('navSignupBtn');
+    const navLogoutBtn = document.getElementById('navLogoutBtn');
+    const userGreeting = document.getElementById('userGreeting');
+
+    function openModal(type) {
+        modal.classList.add('active');
+        switchForm(type);
+    }
+
+    function closeModal() {
+        modal.classList.remove('active');
+        document.getElementById('loginForm').querySelector('form').reset();
+        document.getElementById('signupForm').querySelector('form').reset();
+        document.getElementById('loginError').style.display = 'none';
+        document.getElementById('signupError').style.display = 'none';
+    }
+
+    function switchForm(type) {
+        if (type === 'login') {
+            loginForm.style.display = 'block';
+            signupForm.style.display = 'none';
+        } else {
+            loginForm.style.display = 'none';
+            signupForm.style.display = 'block';
+        }
+        document.getElementById('loginError').style.display = 'none';
+        document.getElementById('signupError').style.display = 'none';
+    }
+
+    navLoginBtn.addEventListener('click', () => openModal('login'));
+    navSignupBtn.addEventListener('click', () => openModal('signup'));
+
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+    });
+
+    function handleRegister(e) {
+        e.preventDefault();
+        const name = document.getElementById('signupName').value;
+        const email = document.getElementById('signupEmail').value;
+        const password = document.getElementById('signupPassword').value;
+        const errorMsg = document.getElementById('signupError');
+
+        let users = JSON.parse(localStorage.getItem('vts_users')) || [];
+
+        if (users.find(user => user.email === email)) {
+            errorMsg.style.display = 'block';
+            return;
+        }
+
+        users.push({ name, email, password });
+        localStorage.setItem('vts_users', JSON.stringify(users));
+
+        localStorage.setItem('vts_currentUser', JSON.stringify({ name, email }));
+        updateUIState();
+        closeModal();
+        alert('Registration Successful! Welcome ' + name);
+    }
+
+    function handleLogin(e) {
+        e.preventDefault();
+        const email = document.getElementById('loginEmail').value;
+        const password = document.getElementById('loginPassword').value;
+        const errorMsg = document.getElementById('loginError');
+
+        const users = JSON.parse(localStorage.getItem('vts_users')) || [];
+        const user = users.find(u => u.email === email && u.password === password);
+
+        if (user) {
+            localStorage.setItem('vts_currentUser', JSON.stringify({ name: user.name, email: user.email }));
+            updateUIState();
+            closeModal();
+        } else {
+            errorMsg.style.display = 'block';
+        }
+    }
+
+    navLogoutBtn.addEventListener('click', () => {
+        localStorage.removeItem('vts_currentUser');
+        updateUIState();
+    });
+
+    function updateUIState() {
+        const currentUser = JSON.parse(localStorage.getItem('vts_currentUser'));
+
+        if (currentUser) {
+            navLoginBtn.style.display = 'none';
+            navSignupBtn.style.display = 'none';
+            navLogoutBtn.style.display = 'block';
+            userGreeting.style.display = 'block';
+            userGreeting.textContent = `Hi, ${currentUser.name}`;
+        } else {
+            navLoginBtn.style.display = 'block';
+            navSignupBtn.style.display = 'block';
+            navLogoutBtn.style.display = 'none';
+            userGreeting.style.display = 'none';
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', updateUIState);
+
+</script>
+</body>
+</html>

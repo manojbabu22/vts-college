@@ -1,0 +1,1294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vetri Digital College Hero</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        :root {
+            --primary-green: #00c800;
+            --dark-green: #00a000;
+            --hero-bg: #10b981;
+        }
+
+        /* --- Navbar Styles --- */
+        .navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 5%;
+            background: white;
+            border-bottom: 1px solid #eee;
+        }
+
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .menu-icon {
+            cursor: pointer;
+            z-index: 2001; /* Ensure it stays clickable */
+            transition: opacity 0.3s ease; /* Smooth fade effect */
+        }
+
+        .menu-icon span {
+            display: block;
+            width: 25px;
+            height: 3px;
+            background: #333;
+            margin: 4px 0;
+            transition: 0.3s;
+        }
+
+        /* --- MODIFIED: Hide Menu Icon when Active (Sidebar Open) --- */
+        .menu-icon.active {
+            opacity: 0;
+            pointer-events: none; /* Prevents clicking the invisible icon */
+        }
+
+        .logo {
+            height: 80px;
+        }
+
+        .search-container {
+            flex: 0.5;
+            display: flex;
+            align-items: center;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 5px 15px;
+            background: #fff;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .search-container input {
+            border: none;
+            outline: none;
+            width: 100%;
+            padding: 8px;
+            font-size: 14px;
+        }
+
+        .search-btn {
+            background-color: white;
+            border: none;
+            color: white;
+            padding: 8px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            
+        }
+
+        .nav-right {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .btn-login {
+            border: 1px solid var(--primary-green);
+            background: transparent;
+            color: var(--primary-green);
+            padding: 10px 25px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn-signup {
+            background: var(--primary-green);
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn-logout {
+            border: 1px solid #ff4d4d;
+            background: transparent;
+            color: #ff4d4d;
+            padding: 10px 25px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            display: none; 
+        }
+        
+        .user-greeting {
+            font-weight: 600;
+            color: #333;
+            margin-right: 10px;
+            display: none; 
+        }
+
+         .main-footer {
+            background-color: #c4f1c4; 
+            padding-top: 60px;
+            color: #000;
+        }
+
+        .footer-top {
+            display: flex;
+            justify-content: space-between;
+            padding: 0 8% 40px;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .footer-column {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .brand-col {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .footer-logo {
+            height: 100px;
+            width: auto;
+            border-radius: 50%;
+        }
+
+        .footer-brand-name {
+            font-size: 1.5rem;
+            line-height: 1.2;
+            font-weight: 600;
+        }
+
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 25px;
+            font-weight: 600;
+        }
+
+        .footer-column ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-column ul li a {
+            text-decoration: none;
+            color: #000;
+            font-size: 1.1rem;
+            transition: color 0.3s;
+        }
+
+        .footer-column ul li a:hover {
+            color: #00c800; 
+        }
+
+        .contact-info p {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 1.1rem;
+            line-height: 1.4;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding: 20px 0;
+            border-top: 1px solid rgba(0, 0, 0, 0.1);
+            font-size: 0.95rem;
+        }
+
+        /* --- AUTH MODAL STYLES --- */
+        .auth-modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .auth-modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .auth-modal {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            width: 400px;
+            max-width: 90%;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            position: relative;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 24px;
+            cursor: pointer;
+            color: #666;
+        }
+
+        .auth-title {
+            text-align: center;
+            color: var(--primary-green);
+            margin-bottom: 30px;
+            font-size: 1.8rem;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus {
+            border-color: var(--primary-green);
+        }
+
+        .auth-submit-btn {
+            width: 100%;
+            padding: 12px;
+            background: var(--primary-green);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .auth-submit-btn:hover {
+            background: var(--dark-green);
+        }
+
+        .toggle-auth {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .toggle-auth span {
+            color: var(--primary-green);
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .auth-error {
+            color: red;
+            text-align: center;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+            display: none;
+        }
+
+          @media (max-width: 992px) {
+            .footer-top {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .footer-column {
+                width: 100%;
+            }
+        }
+        
+        .python {
+            background-color: #88e2c6;
+            padding: 40px 10%;
+            border-radius: 10px;
+            font-family: Arial, sans-serif;
+            color: #333;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .python h2 {
+            color: #6ab04c;
+            font-size: 40px;
+            margin-bottom: 20px;
+        }
+
+        .python p.description {
+            font-size: 26px;
+            line-height: 1.5;
+            margin-bottom: 30px;
+        }
+
+        .python .instructors {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .python .instructor-images {
+            display: flex;
+            margin-right: 15px;
+        }
+
+        .python .instructor-images img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: 2px solid #88e2c6;
+            margin-left: -10px;
+            object-fit: cover;
+        }
+
+        .python .instructor-images img:first-child {
+            margin-left: 0;
+        }
+
+        .python .instructor-names {
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        .python .pricing {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+            font-weight: bold;
+        }
+
+        .python .old-price {
+            text-decoration: line-through;
+            color: #777;
+            font-size: 24px;
+            margin-right: 15px;
+        }
+
+        .python .new-price {
+            font-size: 32px;
+            color: #333;
+        }
+
+        .python .buy-now-btn {
+            background-color: #6ab04c;
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 5px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .python .buy-now-btn:hover {
+            background-color: #5a9642;
+        }
+
+        #course-features-section {
+        font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        background-color: #f9f9f9; /* Light grey background from the image */
+        padding: 40px 10%;
+        color: #333;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        box-sizing: border-box;
+    }
+
+    #course-features-section * {
+        box-sizing: border-box;
+    }
+
+    #course-features-section h2.section-title {
+        text-align: center;
+        font-size: 28px;
+        font-weight: 700;
+        margin-bottom: 30px;
+        color: #000;
+    }
+
+    /* White Card Styling */
+    .features-card-container {
+        background-color: #ffffff;
+        border-radius: 12px;
+        box-shadow: 0 4px 25px rgba(0, 0, 0, 0.08); /* Soft shadow */
+        padding: 50px 10%;
+        width: 100%;
+        margin-bottom: 40px;
+    }
+
+    .features-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        row-gap: 40px;
+        column-gap: 20px;
+    }
+
+    /* Feature Item Styling */
+    .feature-item {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+    }
+
+    .icon-circle {
+        width: 55px;
+        height: 55px;
+        border-radius: 50%;
+        border: 1.5px solid #00c853; /* Bright Green Border */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+    }
+
+    .icon-circle svg {
+        width: 28px;
+        height: 28px;
+        fill: #00c853; /* Bright Green Icon */
+    }
+
+    .feature-text h3 {
+        margin: 0;
+        font-size: 20px;
+        font-weight: 600;
+        color: #000;
+    }
+
+    .feature-text p {
+        margin: 4px 0 0 0;
+        font-size: 14px;
+        color: #555;
+    }
+
+    /* Tabs Bar Styling */
+    .tabs-bar {
+        background-color: #b9f6ca; /* Light green strip */
+        width: 100%;
+        border-radius: 8px;
+        padding: 15px 10px;
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 40px;
+    }
+
+    .tab-title {
+        font-size: 26px;
+        font-weight: 600;
+        color: #000;
+    }
+
+    /* Skills Section Styling */
+    .skills-wrapper {
+        width: 100%;
+    }
+
+    .skills-wrapper h3 {
+        font-size: 24px;
+        font-weight: 700;
+        margin-bottom: 20px;
+        color: #000;
+    }
+
+    .tags-container {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .skill-pill {
+        background-color: #ccece6; /* Teal/Greenish tint */
+        color: #000;
+        padding: 8px 16px;
+        border-radius: 6px;
+        font-size: 14px;
+        font-weight: 500;
+    }
+
+    .tools-section {
+        width: 100%;
+        margin-top: 40px;
+        margin-bottom: 40px;
+    }
+
+        .tools-section .sub-title {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #000;
+        }
+
+    .tools-list {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            font-size: 18px;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .tools-list .tool-item {
+            display: flex;
+            align-items: center;
+        }
+
+        .tools-list img {
+            height: 24px;
+            margin-right: 8px;
+        }
+        
+        /* Text Content Styling */
+        .text-content p {
+            font-size: 16px;
+            line-height: 1.6;
+            color: #444;
+            margin-bottom: 20px;
+        }
+
+        /* Responsive Adjustments */
+        @media (max-width: 768px) {
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+            .features-card {
+                padding: 30px;
+            }
+            .tools-list {
+                gap: 15px;
+                font-size: 16px;
+            }
+        }
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+        .features-grid {
+            grid-template-columns: 1fr;
+        }
+        .features-card-container {
+            padding: 30px;
+        }
+    }
+
+    .curriculum-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .curriculum-header h3 {
+            margin: 0;
+            font-size: 24px;
+            font-weight: 700;
+            color: #000;
+        }
+
+        .download-btn {
+            background-color: #5FB946; /* Green from the image */
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .download-btn:hover {
+            background-color: #4da337;
+        }
+
+        /* Accordion Styles */
+        .accordion-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .accordion-item {
+            background-color: #fff;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .accordion-header {
+            width: 100%;
+            padding: 20px;
+            background-color: #fff;
+            border: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: 600;
+            color: #333;
+            text-align: left;
+            outline: none;
+            transition: background-color 0.2s;
+        }
+
+        .accordion-header:hover {
+            background-color: #f4f4f4;
+        }
+
+        .arrow-icon {
+            transition: transform 0.3s ease;
+            fill: #555;
+        }
+
+        .accordion-header.active .arrow-icon {
+            transform: rotate(180deg);
+        }
+
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+            background-color: #fafafa;
+        }
+
+        .accordion-body {
+            padding: 20px;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .video-link {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #007bff;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+
+        .video-link svg {
+            fill: currentColor;
+        }
+
+        .video-link:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsive Adjustments */
+        @media (max-width: 768px) {
+            /* ... (previous responsive styles) ... */
+            .curriculum-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+            .download-btn {
+                width: 100%;
+            }
+        }
+         .sidebar {
+            height: 100%;
+            width: 300px; /* Slightly wider to fit header text */
+            position: fixed;
+            z-index: 2000;
+            top: 0;
+            left: -300px; /* Hidden off-screen */
+            background-color: #ffffff; /* White background as per image */
+            overflow-x: hidden;
+            transition: 0.4s ease;
+            box-shadow: 4px 0 15px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar.active {
+            left: 0;
+        }
+
+        /* Sidebar Header Styling */
+        .sidebar-header {
+            display: flex;
+            align-items: center;
+            padding: 30px 25px;
+            margin-bottom: 20px;
+        }
+
+        .sidebar-logo {
+            width: 40px;
+            height: 40px;
+            background-color: #1a1a1a; /* Black circle logo */
+            border-radius: 50%;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+
+        .sidebar-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            line-height: 1.2;
+            color: #000;
+        }
+
+        /* Menu Items */
+        .sidebar-menu-item {
+            display: flex;
+            align-items: center;
+            padding: 15px 25px;
+            text-decoration: none;
+            color: #000;
+            border-bottom: 1px solid #f0f0f0; /* Thin separator line */
+            transition: background 0.2s;
+        }
+
+        .sidebar-menu-item:hover {
+            background-color: #f9f9f9;
+        }
+
+        .menu-icon-wrapper {
+            width: 45px;
+            height: 45px;
+            border: 1.5px solid #00c800; /* Green circle border */
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+
+        .menu-icon-wrapper img {
+            width: 22px;
+            height: 22px;
+        }
+
+        .menu-text {
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 30px;
+            color: #888;
+            cursor: pointer;
+            background: none;
+            border: none;
+            z-index: 2002;
+        }
+
+        .sidebar-overlay {
+            position: fixed;
+            display: none;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0,0,0,0.5);
+            z-index: 1999;
+            cursor: pointer;
+        }
+
+        .sidebar-overlay.active {
+            display: block;
+        }
+        
+    </style>
+</head>
+<body>
+
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+    
+    <div id="mySidebar" class="sidebar">
+        <button class="close-btn" onclick="toggleSidebar()">×</button>
+        
+        <div class="sidebar-header">
+            <div class="sidebar-logo"></div>
+            <div class="sidebar-title">Vetri Digital<br>College</div>
+        </div>
+
+        <a href="#" class="sidebar-menu-item">
+            <div class="menu-icon-wrapper">
+                <img src="https://img.icons8.com/ios/50/00c800/user--v1.png" alt="Profile Icon">
+            </div>
+            <span class="menu-text">Profile</span>
+        </a>
+
+        <a href="#" class="sidebar-menu-item">
+            <div class="menu-icon-wrapper">
+                <img src="https://img.icons8.com/ios/50/00c800/shopping-bag--v1.png" alt="Purchase Icon">
+            </div>
+            <span class="menu-text">My Purchase</span>
+        </a>
+
+        <a href="#" class="sidebar-menu-item">
+            <div class="menu-icon-wrapper">
+                <img src="https://img.icons8.com/ios/50/00c800/settings--v1.png" alt="Settings Icon">
+            </div>
+            <span class="menu-text">Settings</span>
+        </a>
+    </div>
+    <header class="navbar">
+        <div class="nav-left">
+            <div class="menu-icon" onclick="toggleSidebar()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <img src="Images/logo.webp" alt="Logo" class="logo">
+        </div>
+
+        <div class="search-container">
+            <input type="text" placeholder="UI/UX Design">
+            <button class="search-btn">🔍</button>
+        </div>
+
+        <div class="nav-right">
+            <span class="user-greeting" id="userGreeting"></span>
+            <button class="btn-login" id="navLoginBtn">Login</button>
+            <button class="btn-signup" id="navSignupBtn">SignUp</button>
+            <button class="btn-logout" id="navLogoutBtn">Logout</button>
+        </div>
+    </header>
+
+    <section class="python">
+    <h2>Python Full stack</h2>
+    <p class="description">Master the Art of Python Full Stack: Build Code. Innovate. Learn in-demand skills, earn a certificate, and unlock endless opportunities!</p>
+
+    <div class="instructors">
+        <div class="instructor-images">
+            <img src="Images/005b81ec02b85658964ee3b7e53371b010a36749.png" alt="Saran">
+            <img src="Images/5cc4d07cc5c13be7be75cd3c5aaf9025ed180bf4.jpg" alt="Deepan">
+        </div>
+        <div class="instructor-names">
+            Instructor: Saran, Deepan
+        </div>
+    </div>
+
+    <div class="pricing">
+        <span class="old-price">₹1,500</span>
+        <span class="new-price">₹500</span>
+    </div>
+
+    <button class="buy-now-btn" id="buyNowBtn" onclick="window.location.href='checkout.html'">Buy Now</button>
+    </section>
+
+    <section id="course-features-section">
+    <h2 class="section-title">Python Full Stack Course Features</h2>
+
+    <div class="features-card-container">
+        <div class="features-grid">
+            <div class="feature-item">
+                <div class="icon-circle">
+                    <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+                </div>
+                <div class="feature-text">
+                    <h3>Anyone</h3>
+                    <p>Can learn (IT/Non IT)</p>
+                </div>
+            </div>
+
+            <div class="feature-item">
+                <div class="icon-circle">
+                    <svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+                </div>
+                <div class="feature-text">
+                    <h3>100+</h3>
+                    <p>Learners</p>
+                </div>
+            </div>
+
+            <div class="feature-item">
+                <div class="icon-circle">
+                    <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.11 0-1.99.89-1.99 2L2 18c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V6c0-1.11-.89-2-2-2zm0 14H4V8h16v10zm-2-7h-3v2h3V11zm0-3h-3v2h3V8z"/></svg>
+                </div>
+                <div class="feature-text">
+                    <h3>1 Time</h3>
+                    <p>Payment</p>
+                </div>
+            </div>
+
+            <div class="feature-item">
+                <div class="icon-circle">
+                    <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
+                </div>
+                <div class="feature-text">
+                    <h3>90Hrs</h3>
+                    <p>Content Duration</p>
+                </div>
+            </div>
+
+            <div class="feature-item">
+                <div class="icon-circle">
+                    <svg viewBox="0 0 24 24"><path d="M12.87 15.07l-2.54-2.51.03-.03c1.74-1.94 2.98-4.17 3.71-6.53l-1.73-.45c-.59 1.93-1.6 3.77-3.01 5.4-1.41-1.63-2.42-3.47-3.01-5.4l-1.73.45c.73 2.36 1.97 4.59 3.71 6.53l-.03.03-2.54 2.51 1.41 1.41 2.54-2.51 2.54 2.51 1.41-1.41zM10 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-5v2h5v14H5V5h5V3z"/></svg>
+                </div>
+                <div class="feature-text">
+                    <h3>Languages</h3>
+                    <p>Tamil, English</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="tabs-bar">
+        <h2 class="tab-title">Course Overview</h2>
+    </div>
+
+    <div class="skills-wrapper">
+        <h3>Skills you'll gain</h3>
+        <div class="tags-container">
+            <span class="skill-pill">HTML5 & CSS3</span>
+            <span class="skill-pill">JavaScript</span>
+            <span class="skill-pill">React/Angular</span>
+            <span class="skill-pill">User Centered Design</span>
+            <span class="skill-pill">Python</span>
+            <span class="skill-pill">Django/Flask</span>
+            <span class="skill-pill">MySQL</span>
+            <span class="skill-pill">MongoDB</span>
+            <span class="skill-pill">Git/GitHub</span>
+            <span class="skill-pill">AWS</span>
+            <span class="skill-pill">Debugging</span>
+            <span class="skill-pill">Testing</span>
+        </div>
+    </div>
+
+    <div class="tools-section">
+        <h3 class="sub-title">Tools You Learn</h3>
+        <div class="tools-list">
+            <div class="tool-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/django/django-plain.svg" alt="django"> django,</div>
+            <div class="tool-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg" alt="VS Code"> Visual Studio Code,</div>
+            <div class="tool-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" alt="GitHub"> GitHub,</div>
+            <div class="tool-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" alt="MySQL"> MySQL,</div>
+            <div class="tool-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/angularjs/angularjs-original.svg" alt="Angular"> Angular,</div>
+            <div class="tool-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bootstrap/bootstrap-plain.svg" alt="Bootstrap"> Bootstrap,</div>
+            <div class="tool-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" alt="React"> React.</div>
+        </div>
+    </div>
+
+    <div class="text-content">
+        <h3 class="sub-title">UI/UX Course Details</h3>
+        <p>Unlock your potential as a Python Full Stack Developer with our expertly designed online course. This program covers everything from front-end technologies like HTML, CSS, JavaScript, and React to back-end development with Python, Django, and Flask. Gain hands-on experience with database management using MySQL and MongoDB, and master tools like Git, Postman, and cloud platforms for deployment. Whether you're a beginner or looking to enhance your skills, this course will help you build dynamic, scalable applications and become a job-ready full-stack developer. Learn from industry experts and earn a certification to boost your career!</p>
+    </div>
+
+    <div class="text-content">
+        <h3 class="sub-title">Certification Details</h3>
+        <p>Upon successfully completing the Python Full Stack Online Course, you will receive an industry-recognized certification that validates your expertise in full-stack development. This certification showcases your proficiency in building dynamic web applications, covering both front-end and back-end development, database management, and deployment. It includes a shareable digital badge that you can add to your LinkedIn profile, resume, and other professional platforms to enhance your career prospects.</p>
+    </div>
+</div>
+
+<div class="curriculum-section">
+        <div class="curriculum-header">
+            <h3>Course Curriculum</h3>
+            <button class="download-btn">Download Brochure</button>
+        </div>
+
+        <div class="accordion-container" id="curriculum-accordion">
+            </div>
+    </div>
+</section>
+
+    <footer class="main-footer">
+    <div class="footer-top">
+        <div class="footer-column brand-col">
+            <img src="Images/logo.webp" alt="Vetri Digital College Logo" class="footer-logo">
+            <h2 class="footer-brand-name">Vetri Digital <br> College</h2>
+        </div>
+
+        <div class="footer-column">
+            <h3>Other Links</h3>
+            <ul>
+                <li><a href="#">About us</a></li>
+                <li><a href="#">Contact us</a></li>
+                <li><a href="#">Privacy policy</a></li>
+                <li><a href="#">Terms of use</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-column">
+            <h3>Company</h3>
+            <ul>
+                <li><a href="#">Our team</a></li>
+                <li><a href="#">Testimonials</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-column address-col">
+            <h3>Address</h3>
+            <div class="contact-info">
+                <p><span>📧</span> Vetridigitalcollege.com</p>
+                <p><span>📞</span> 8438164827 / 8438781327</p>
+                <p><span>📍</span> VTS & VIS, April's Complex, <br> Shanthi Complex, Surandai.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <p>Copyright © 2025 Vetri digital college | All Rights Reserved</p>
+    </div>
+</footer>
+
+<div class="auth-modal-overlay" id="authModal">
+    <div class="auth-modal">
+        <span class="close-modal" onclick="closeModal()">×</span>
+        
+        <div id="loginForm">
+            <h2 class="auth-title">Welcome Back</h2>
+            <div class="auth-error" id="loginError">Invalid email or password</div>
+            <form onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <input type="email" id="loginEmail" placeholder="Email Address" required>
+                </div>
+                <div class="form-group">
+                    <input type="password" id="loginPassword" placeholder="Password" required>
+                </div>
+                <button type="submit" class="auth-submit-btn">Login</button>
+            </form>
+            <div class="toggle-auth">
+                Don't have an account? <span onclick="switchForm('signup')">Sign Up</span>
+            </div>
+        </div>
+
+        <div id="signupForm" style="display: none;">
+            <h2 class="auth-title">Create Account</h2>
+            <div class="auth-error" id="signupError">Email already exists</div>
+            <form onsubmit="handleRegister(event)">
+                <div class="form-group">
+                    <input type="text" id="signupName" placeholder="Full Name" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" id="signupEmail" placeholder="Email Address" required>
+                </div>
+                <div class="form-group">
+                    <input type="password" id="signupPassword" placeholder="Create Password" required>
+                </div>
+                <button type="submit" class="auth-submit-btn">Sign Up</button>
+            </form>
+            <div class="toggle-auth">
+                Already have an account? <span onclick="switchForm('login')">Login</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <script>
+        function toggleSidebar() {
+            const sidebar = document.getElementById("mySidebar");
+            const overlay = document.getElementById("sidebarOverlay");
+            const menuIcon = document.querySelector(".menu-icon");
+
+            sidebar.classList.toggle("active");
+            overlay.classList.toggle("active");
+            menuIcon.classList.toggle("active");
+        }
+        // --- AUTHENTICATION & MODAL LOGIC ---
+
+    const modal = document.getElementById('authModal');
+    const loginForm = document.getElementById('loginForm');
+    const signupForm = document.getElementById('signupForm');
+    const navLoginBtn = document.getElementById('navLoginBtn');
+    const navSignupBtn = document.getElementById('navSignupBtn');
+    const navLogoutBtn = document.getElementById('navLogoutBtn');
+    const userGreeting = document.getElementById('userGreeting');
+
+    function openModal(type) {
+        modal.classList.add('active');
+        switchForm(type);
+    }
+
+    function closeModal() {
+        modal.classList.remove('active');
+        document.getElementById('loginForm').querySelector('form').reset();
+        document.getElementById('signupForm').querySelector('form').reset();
+        document.getElementById('loginError').style.display = 'none';
+        document.getElementById('signupError').style.display = 'none';
+    }
+
+    function switchForm(type) {
+        if (type === 'login') {
+            loginForm.style.display = 'block';
+            signupForm.style.display = 'none';
+        } else {
+            loginForm.style.display = 'none';
+            signupForm.style.display = 'block';
+        }
+        document.getElementById('loginError').style.display = 'none';
+        document.getElementById('signupError').style.display = 'none';
+    }
+
+    navLoginBtn.addEventListener('click', () => openModal('login'));
+    navSignupBtn.addEventListener('click', () => openModal('signup'));
+
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+    });
+
+    function handleRegister(e) {
+        e.preventDefault();
+        const name = document.getElementById('signupName').value;
+        const email = document.getElementById('signupEmail').value;
+        const password = document.getElementById('signupPassword').value;
+        const errorMsg = document.getElementById('signupError');
+
+        let users = JSON.parse(localStorage.getItem('vts_users')) || [];
+
+        if (users.find(user => user.email === email)) {
+            errorMsg.style.display = 'block';
+            return;
+        }
+
+        users.push({ name, email, password });
+        localStorage.setItem('vts_users', JSON.stringify(users));
+
+        localStorage.setItem('vts_currentUser', JSON.stringify({ name, email }));
+        updateUIState();
+        closeModal();
+        alert('Registration Successful! Welcome ' + name);
+    }
+
+    function handleLogin(e) {
+        e.preventDefault();
+        const email = document.getElementById('loginEmail').value;
+        const password = document.getElementById('loginPassword').value;
+        const errorMsg = document.getElementById('loginError');
+
+        const users = JSON.parse(localStorage.getItem('vts_users')) || [];
+        const user = users.find(u => u.email === email && u.password === password);
+
+        if (user) {
+            localStorage.setItem('vts_currentUser', JSON.stringify({ name: user.name, email: user.email }));
+            updateUIState();
+            closeModal();
+        } else {
+            errorMsg.style.display = 'block';
+        }
+    }
+
+    navLogoutBtn.addEventListener('click', () => {
+        localStorage.removeItem('vts_currentUser');
+        updateUIState();
+    });
+
+    function updateUIState() {
+        const currentUser = JSON.parse(localStorage.getItem('vts_currentUser'));
+
+        if (currentUser) {
+            navLoginBtn.style.display = 'none';
+            navSignupBtn.style.display = 'none';
+            navLogoutBtn.style.display = 'block';
+            userGreeting.style.display = 'block';
+            userGreeting.textContent = `Hi, ${currentUser.name}`;
+        } else {
+            navLoginBtn.style.display = 'block';
+            navSignupBtn.style.display = 'block';
+            navLogoutBtn.style.display = 'none';
+            userGreeting.style.display = 'none';
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', updateUIState);
+
+
+    const tabs = document.querySelectorAll('.tab-btn');
+
+    tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+            // Remove active class from all tabs
+            tabs.forEach(t => t.classList.remove('active'));
+            tabs.forEach(t => t.classList.add('inactive'));
+
+            // Add active class to the clicked tab
+            tab.classList.remove('inactive');
+            tab.classList.add('active');
+        });
+    });
+
+    const accordionContainer = document.getElementById('curriculum-accordion');
+    const totalDays = 30;
+
+    for (let i = 1; i <= totalDays; i++) {
+        // Format day number to be two digits (e.g., "01", "02")
+        const dayNumber = i < 10 ? `0${i}` : i;
+        
+        // Create accordion item structure
+        const accordionItem = document.createElement('div');
+        accordionItem.classList.add('accordion-item');
+        
+        accordionItem.innerHTML = `
+            <button class="accordion-header">
+                <span>Day ${dayNumber}</span>
+                <svg class="arrow-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+                    <path fill="none" d="M0 0h24v24H0z"/>
+                    <path d="M12 13.172l4.95-4.95 1.414 1.414L12 16 5.636 9.636 7.05 8.222z"/>
+                </svg>
+            </button>
+            <div class="accordion-content">
+                <div class="accordion-body">
+                    <p>Topics covered on Day ${dayNumber}: Introduction to key concepts, practical examples, and hands-on exercises.</p>
+                    <a href="https://www.youtube.com/watch?v=K5KVEU3aaeQ" class="video-link" target="_blank">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+                            <path fill="none" d="M0 0h24v24H0z"/>
+                            <path d="M19.376 12.416L8.777 19.482A.5.5 0 0 1 8 19.066V4.934a.5.5 0 0 1 .777-.416l10.599 7.066a.5.5 0 0 1 0 .832z"/>
+                        </svg>
+                        Watch Video Lecture - Day ${dayNumber}
+                    </a>
+                </div>
+            </div>
+        `;
+        
+        accordionContainer.appendChild(accordionItem);
+    }
+
+    // Script to handle accordion functionality
+    const accordionHeaders = document.querySelectorAll('.accordion-header');
+
+    accordionHeaders.forEach(header => {
+        header.addEventListener('click', function() {
+            // Toggle active class on the clicked header
+            this.classList.toggle('active');
+
+            // Get the content panel associated with the clicked header
+            const content = this.nextElementSibling;
+
+            // Toggle the max-height to show/hide content
+            if (this.classList.contains('active')) {
+                content.style.maxHeight = content.scrollHeight + "px";
+            } else {
+                content.style.maxHeight = null;
+            }
+        });
+    });
+</script>
+</body>
+</html>
